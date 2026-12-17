@@ -99,6 +99,12 @@ class MaPlayersAndQueueTest {
         assertEquals(setOf("sendspin-abc"), p.outputProtocolIds)
     }
 
+    @Test fun ma211_sendspinIdInProtocols_metAlleenNativeOutput() {
+        val p = players("""[{"player_id":"pl0123456789ab","display_name":"S25","output_protocols":[{"output_protocol_id":"native"}],
+            "protocols":[{"id":"sendspin-abc","domain":"sendspin"},{"id":""},{}]}]""").single()
+        assertEquals(setOf("sendspin-abc"), p.outputProtocolIds)
+    }
+
     @Test fun resultLeegOfGeenArray_geeftLegeLijst() {
         assertTrue(players("[]").isEmpty())
         assertTrue(players("{}").isEmpty())
