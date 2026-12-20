@@ -1,0 +1,10 @@
+<nl-NL>
+Geschikt voor Music Assistant 2.11
+• Je telefoon staat weer als "Deze telefoon" bovenaan de spelerslijst. Met MA 2.11 herkende de app zichzelf niet meer, waardoor de telefoon tussen de andere spelers verdween.
+• Afspelen via Android Auto op je telefoon werkt weer met MA 2.11.
+</nl-NL>
+<en-US>
+Ready for Music Assistant 2.11
+• Your phone is back at the top of the player list as "This phone". With MA 2.11 the app no longer recognised itself, so the phone got lost among the other players.
+• Playing on your phone from Android Auto works again with MA 2.11.
+</en-US>
