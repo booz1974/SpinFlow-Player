@@ -51,7 +51,7 @@ De app is zich bewust van zijn locatie om de interface schoon en relevant te hou
 - **Afstandsweergave**: Toont de actuele afstand tot huis wanneer je buiten het bereik bent.
 
 ### 2. Geavanceerd Volume-beheer & Aliassen
-- **Hardware Knoppen**: De volumeknoppen van je telefoon bedienen direct de actieve speler. In de instellingen vink je eenvoudig aan voor welke spelers dit actief moet zijn.
+- **Hardware Knoppen**: De volumeknoppen van je telefoon bedienen direct de actieve speler. In de instellingen vink je eenvoudig aan voor welke spelers dit actief moet zijn. Is deze telefoon zelf de speler, dan regelen de knoppen altijd het gewone Android-mediavolume.
 - **Groepsvolume**: Bij groepsspelers (sync groups zoals "Eettafel" of "Woonkamer Totaal") regelen de +/−-knoppen het groepsvolume via `players/cmd/group_volume`, net als de schuif in de Music Assistant-webinterface, en tonen ze het echte groepsvolume in plaats van 0%.
 - **Stappen van 5% & echt stil bij 0%**: Volume gaat in stappen van 5%. Op 0% is de speler echt stil: losse spelers worden ook gemute, en bij een groep die al op 0 staat stuurt de app eerst kort 1% zodat de 0 echt bij de speakers aankomt.
 - **Volume per speler**: Tik bij een groep op het volumegetal (onderstreept) en er opent een schermpje met elke speler uit de groep, elk met een eigen schuif en −/+-knoppen (stappen van 5%). De Hue-discospeler wordt daar niet getoond.

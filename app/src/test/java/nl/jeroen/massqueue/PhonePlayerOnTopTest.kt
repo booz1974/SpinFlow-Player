@@ -19,6 +19,14 @@ class PhonePlayerOnTopTest {
         assertFalse(UiState().isOwnPlayer(p("abc")))
     }
 
+    @Test fun volumeknoppen_eigenTelefoonAltijdAndroid() {
+        val s = UiState(phonePlayerClientId = "abc", volumeControlPlayerIds = setOf("pl1", "x", "keuken"))
+        assertFalse(s.volumeKeysControl(p("pl1", setOf("abc"))))
+        assertTrue(s.volumeKeysControl(p("x")))
+        assertTrue(s.volumeKeysControl(p("Keuken")))
+        assertFalse(s.volumeKeysControl(p("y")))
+    }
+
     @Test fun eigenTelefoonBlijftZichtbaarOokAlsHidden() {
         val s = UiState(phonePlayerClientId = "abc")
         assertTrue(s.isPlayerListed(p("abc", hidden = true)))

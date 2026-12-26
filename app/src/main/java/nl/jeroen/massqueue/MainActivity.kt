@@ -49,11 +49,7 @@ class MainActivity : ComponentActivity() {
             val state = viewModel.uiState.value
             val selectedPlayer = state.players.find { it.id == state.selectedPlayerId } ?: return super.onKeyDown(keyCode, event)
             
-            // Check of de geselecteerde speler in de lijst staat voor volume-bediening via hardware knoppen
-            val useInAppVolume = state.volumeControlPlayerIds.contains(selectedPlayer.id) || 
-                               state.volumeControlPlayerIds.contains(selectedPlayer.name.lowercase().trim())
-
-            if (useInAppVolume) {
+            if (state.volumeKeysControl(selectedPlayer)) {
                 val direction = if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) "up" else "down"
                 viewModel.setVolume(direction)
                 return true
@@ -259,6 +255,7 @@ class MainActivity : ComponentActivity() {
                                     locations = state.locations,
                                     activeLocationId = state.activeLocationId,
                                     players = state.players,
+                                    phonePlayerId = state.players.firstOrNull(state::isOwnPlayer)?.id,
                                     volumeControlPlayerIds = state.volumeControlPlayerIds,
                                     localPlayerIds = state.localPlayerIds,
                                     hiddenPlayerIds = state.hiddenPlayerIds,

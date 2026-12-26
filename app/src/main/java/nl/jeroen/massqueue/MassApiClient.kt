@@ -148,14 +148,14 @@ class MassApiClient(baseUrl: String, private var authToken: String? = null) {
             // null = MA stuurt het veld niet mee (oudere versie): dan weten we het niet.
             // MA 2.10+: een Sendspin-speler zit onder een "universal player" (upxxxx);
             // de onderliggende protocol-speler-ID's staan in output_protocols.
-            // MA 2.11+: player_id is een eigen "pl…"-code en de Sendspin-client-ID staat in protocols[].id
+            // MA 2.11+: player_id is een eigen "pl…"-code en de Sendspin-client-ID staat in protocols[].protocol_id
             // (bij een telefoon met alleen Sendspin is output_protocols dan alleen "native").
             fun ids(key: String, field: String) = p.optJSONArray(key)?.let { arr ->
                 (0 until arr.length()).mapNotNull {
                     arr.optJSONObject(it)?.optString(field)?.takeIf { s -> s.isNotBlank() && s != "native" }
                 }
             }.orEmpty()
-            val outputProtocolIds = (ids("output_protocols", "output_protocol_id") + ids("protocols", "id")).toSet()
+            val outputProtocolIds = (ids("output_protocols", "output_protocol_id") + ids("protocols", "protocol_id")).toSet()
             // hide_in_ui is wat MA zelf uitrekent (in de praktijk: true bij "always");
             // hide_player_in_ui is de instelling, bv. ["always"] of ["when_unavailable", ...].
             // De "when_..."-standen negeren we: die gelden voor alle telefoons die offline zijn.

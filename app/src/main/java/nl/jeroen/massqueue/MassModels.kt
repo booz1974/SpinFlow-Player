@@ -418,6 +418,14 @@ data class UiState(
         return player.id == id || id in player.outputProtocolIds
     }
 
+    /**
+     * Bedienen de volumeknoppen in de app het MA-volume van deze speler? Niet bij de eigen telefoon:
+     * daar bepaalt het Android-mediavolume hoe hard het kan, dus die knop laten we aan Android.
+     */
+    fun volumeKeysControl(player: MassPlayer): Boolean =
+        !isOwnPlayer(player) &&
+            (player.id in volumeControlPlayerIds || player.name.lowercase().trim() in volumeControlPlayerIds)
+
     /** Hoort deze speler in de keuzelijsten? De eigen telefoon altijd, ook als MA hem verbergt. */
     fun isPlayerListed(player: MassPlayer): Boolean =
         isOwnPlayer(player) || showMaHiddenPlayers || !player.hiddenInMa

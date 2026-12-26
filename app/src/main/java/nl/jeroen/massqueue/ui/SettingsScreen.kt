@@ -52,6 +52,7 @@ fun SettingsScreen(
     locations: List<MassLocation>,
     activeLocationId: String?,
     players: List<MassPlayer>,
+    phonePlayerId: String?,
     volumeControlPlayerIds: Set<String>,
     localPlayerIds: Set<String>,
     hiddenPlayerIds: Set<String>,
@@ -608,7 +609,9 @@ fun SettingsScreen(
 
             // 2. Hardware Volume Control Card
             item {
-                val selectedVolumeCount = players.count { p ->
+                // Op de eigen telefoon regelen de knoppen altijd het Android-volume: niets te kiezen
+                val volumePlayers = players.filter { it.id != phonePlayerId }
+                val selectedVolumeCount = volumePlayers.count { p ->
                     volumeControlPlayerIds.contains(p.id) ||
                             volumeControlPlayerIds.contains(p.name.lowercase().trim())
                 }
@@ -617,7 +620,7 @@ fun SettingsScreen(
                     title = tr("Hardware Volumeknoppen", "Hardware volume buttons"),
                     subtitle = tr("Bedien de fysieke volumeknoppen van je telefoon ($selectedVolumeCount actief)", "Use your phone's physical volume buttons ($selectedVolumeCount active)"),
                     icon = Icons.AutoMirrored.Outlined.VolumeUp,
-                    badgeText = "$selectedVolumeCount / ${players.size}",
+                    badgeText = "$selectedVolumeCount / ${volumePlayers.size}",
                     onClick = { showVolumePlayers = true }
                 )
             }
@@ -961,7 +964,7 @@ fun SettingsScreen(
         PlayerChecklistSheet(
             title = tr("Hardware Volume Bediening", "Hardware volume control"),
             subtitle = tr("Kies voor welke spelers de volumeknoppen van je telefoon actief zijn:", "Choose which players your phone's volume buttons control:"),
-            players = players,
+            players = players.filter { it.id != phonePlayerId },
             isChecked = { p ->
                 volumeControlPlayerIds.contains(p.id) ||
                         volumeControlPlayerIds.contains(p.name.lowercase().trim())

@@ -1,0 +1,8 @@
+<nl-NL>
+• Volumeknoppen: speelt de muziek op je telefoon zelf, dan regelen de volumeknoppen in SpinFlow nu gewoon het volume van je telefoon.
+• Je telefoon staat met Music Assistant 2.11 weer als "Deze telefoon" bovenaan de spelerslijst.
+</nl-NL>
+<en-US>
+• Volume buttons: when music plays on your phone itself, the volume buttons in SpinFlow now simply control your phone's own volume.
+• With Music Assistant 2.11 your phone is back at the top of the player list as "This phone".
+</en-US>
